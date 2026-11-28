@@ -4,6 +4,8 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // 正式域名：Workers Route 接管 www 全路径（原 DNS 记录保留代理，回切时撤下这条路由即可）；裸域由 apex-to-www 跳转
+  "routes": [{ "pattern": "www.img2046.com/*", "zone_name": "img2046.com" }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
