@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Box, Paper, CircularProgress, Typography, Grid, useTheme, useMediaQuery } from '@mui/material';
-import { collection, query, orderBy, limit, onSnapshot, addDoc } from 'firebase/firestore';
-import { db } from '../firebase/config';
+// Firebase 只在浏览器里按需加载：Cloudflare Workers 服务端渲染时不允许 Firebase SDK 内部的 new Function
+const loadFirestore = () => Promise.all([import('firebase/firestore'), import('../firebase/config')]);
 import ImageGenerator from '../components/ImageGenerator';
 import AIToolLayout from '../components/AIToolLayout';
 import Link from 'next/link';
@@ -25,28 +25,37 @@ const AIImageGeneratorPage: React.FC = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   useEffect(() => {
-    const q = query(collection(db, 'imageHistory'), orderBy('createdAt', 'desc'), limit(10));
-    const unsubscribe = onSnapshot(q, 
-      (querySnapshot) => {
-        const historyItems: HistoryItem[] = [];
-        querySnapshot.forEach((doc) => {
-          historyItems.push({ id: doc.id, ...doc.data() } as HistoryItem);
-        });
-        setHistory(historyItems);
-        setLoading(false);
-      },
-      (err) => {
-        console.error("Error fetching history: ", err);
-        setError("加载历史记录时出错");
-        setLoading(false);
-      }
-    );
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    loadFirestore().then(([{ collection, query, orderBy, limit, onSnapshot }, { db }]) => {
+      if (cancelled) return;
+      const q = query(collection(db, 'imageHistory'), orderBy('createdAt', 'desc'), limit(10));
+      unsubscribe = onSnapshot(q, 
+        (querySnapshot) => {
+          const historyItems: HistoryItem[] = [];
+          querySnapshot.forEach((doc) => {
+            historyItems.push({ id: doc.id, ...doc.data() } as HistoryItem);
+          });
+          setHistory(historyItems);
+          setLoading(false);
+        },
+        (err) => {
+          console.error("Error fetching history: ", err);
+          setError("加载历史记录时出错");
+          setLoading(false);
+        }
+      );
+    });
 
-    return () => unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   const addToHistory = useCallback(async (item: Omit<HistoryItem, 'id'>) => {
     try {
+      const [{ addDoc, collection }, { db }] = await loadFirestore();
       const docRef = await addDoc(collection(db, 'imageHistory'), {
         ...item,
         createdAt: new Date()

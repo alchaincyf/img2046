@@ -5,8 +5,8 @@ import { useParams } from 'next/navigation';
 import { Box, Typography, Paper, Button, CircularProgress } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../../firebase/config';
+// Firebase 只在浏览器里按需加载：Cloudflare Workers 服务端渲染时不允许 Firebase SDK 内部的 new Function
+const loadFirestore = () => Promise.all([import('firebase/firestore'), import('../../firebase/config')]);
 import ImageToolLayout from '../../components/ImageToolLayout';
 
 interface ImageDetails {
@@ -26,6 +26,7 @@ const ImageDetailPage: React.FC = () => {
     const fetchImageDetails = async () => {
       try {
         console.log("Fetching document with ID:", id);
+        const [{ doc, getDoc }, { db }] = await loadFirestore();
         const docRef = doc(db, 'imageHistory', id);
         const docSnap = await getDoc(docRef);
 

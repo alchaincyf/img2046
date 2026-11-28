@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
-import sharp from 'sharp';
+import { transformImage } from '../../utils/cfImages';
 
 const redis = new Redis({
   url: process.env.KV_REST_API_URL!,
@@ -17,29 +17,23 @@ interface ImageData {
   uploadedAt: number;
 }
 
-// 压缩图片到 500KB 以下
-async function compressImage(buffer: Buffer): Promise<Buffer> {
+// 压缩图片到 500KB 以下（Cloudflare Images 绑定；fit: scale-down = 等比缩进 2000 框内、不放大）
+async function compressImage(buffer: Uint8Array): Promise<Uint8Array> {
+  const shrink = (size: number, quality: number) =>
+    transformImage(buffer, 'jpg', { width: size, height: size, fit: 'scale-down', quality });
+
   let quality = 90;
-  let result = await sharp(buffer)
-    .resize(2000, 2000, { fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality })
-    .toBuffer();
+  let result = await shrink(2000, quality);
 
   // 逐步降低质量直到小于 500KB
   while (result.length > MAX_SIZE && quality > 20) {
     quality -= 10;
-    result = await sharp(buffer)
-      .resize(2000, 2000, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality })
-      .toBuffer();
+    result = await shrink(2000, quality);
   }
 
   // 如果还是太大，缩小尺寸
   if (result.length > MAX_SIZE) {
-    result = await sharp(buffer)
-      .resize(1200, 1200, { fit: 'inside', withoutEnlargement: true })
-      .jpeg({ quality: 70 })
-      .toBuffer();
+    result = await shrink(1200, 70);
   }
 
   return result;
@@ -55,9 +49,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '没有文件' }, { status: 400 });
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
+    const buffer = new Uint8Array(await file.arrayBuffer());
     const compressed = await compressImage(buffer);
-    const base64 = compressed.toString('base64');
+    const base64 = Buffer.from(compressed).toString('base64');
 
     const imageData: ImageData = {
       id: Date.now().toString(),

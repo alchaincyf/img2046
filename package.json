@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:cloudflare": "opennextjs-cloudflare build",
+    "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy:cloudflare": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",
@@ -37,7 +40,7 @@
     "lodash": "^4.17.21",
     "lucide-react": "^0.542.0",
     "nanoid": "^5.1.5",
-    "next": "^15.1.0",
+    "next": "^15.5.29",
     "next-intl": "^3.20.0",
     "node-fetch": "^2.7.0",
     "onnxruntime-web": "^1.19.2",
@@ -64,6 +67,7 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.1.1",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@types/lodash": "^4.17.9",
     "@types/node": "^20",
     "@types/react": "^18",
@@ -76,7 +80,8 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "postcss": "^8",
     "tailwindcss": "^3.3.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.168.0"
   },
   "engines": {
     "node": "22.x"

@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fetch from 'node-fetch';
-import FormData from 'form-data';
 
 const DEFAULT_REMOVE_BG_API_KEY = process.env.REMOVE_BG_API_KEY;
 
@@ -19,14 +17,11 @@ export async function POST(req: NextRequest) {
 
     console.log('Image file received, size:', image.size, 'type:', image.type);
 
-    const imageBuffer = Buffer.from(await image.arrayBuffer());
+    const imageBuffer = await image.arrayBuffer();
 
     // 创建一个新的 FormData 对象来发送到 remove.bg API
     const removeBgFormData = new FormData();
-    removeBgFormData.append('image_file', imageBuffer, {
-      filename: 'image.png',
-      contentType: image.type,
-    });
+    removeBgFormData.append('image_file', new Blob([imageBuffer], { type: image.type }), 'image.png');
 
     // 使用用户提供的 API key，如果没有则使用默认的
     const apiKey = userApiKey || DEFAULT_REMOVE_BG_API_KEY;
@@ -52,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log('Background removed successfully');
-    const removedBgImage = await removeBgResponse.buffer();
+    const removedBgImage = await removeBgResponse.arrayBuffer();
 
     return new Response(removedBgImage as any, {
       headers: {

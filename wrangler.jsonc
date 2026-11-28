@@ -1,0 +1,21 @@
+{
+  // Cloudflare Workers（OpenNext）部署配置：npm run deploy:cloudflare
+  "name": "img2046",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // 替代 sharp：图片格式转换、上传压缩（app/utils/cfImages.ts）
+  "images": {
+    "binding": "IMAGES"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "img2046"
+    }
+  ]
+}

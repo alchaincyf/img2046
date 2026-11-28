@@ -26,6 +26,7 @@ async function makeRequest(prompt: string, retries = 3) {
         'Authorization': `Bearer ${process.env.SILICONFLOW_API_KEY}`,
         'Content-Type': 'application/json'
       },
+      adapter: 'fetch',
       timeout: 180000 // 增加到 3 分钟的超时时间，以适应可能的长时间处理
     });
     return response.data.data; // 假设返回的图片数据在 data 字段中
@@ -61,6 +62,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const response = await axios.get(`${FLUX_API_URL}/tasks/${taskId}`, {
+      adapter: 'fetch',
       headers: {
         'Authorization': `Bearer ${process.env.SILICONFLOW_API_KEY}`,
       }

@@ -79,19 +79,7 @@ export default function AILogoDesign() {
         const blob = new Blob([svgCode], { type: 'image/svg+xml' });
         downloadBlob(blob, `${logoName}_logo.svg`);
       } else {
-        const response = await fetch('/api/convert-logo', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ svgCode, format }),
-        });
-
-        if (!response.ok) {
-          throw new Error('Conversion failed');
-        }
-
-        const blob = await response.blob();
+        const blob = await rasterizeSvg(svgCode, format);
         downloadBlob(blob, `${logoName}_logo.${format}`);
       }
       setSuccess(true);
@@ -101,6 +89,34 @@ export default function AILogoDesign() {
       setLoading(false);
     }
   };
+
+  // 在浏览器里把 SVG 画到 canvas 再导出 PNG/JPG（原先走服务端 sharp，Cloudflare Workers 跑不了 sharp）
+  const rasterizeSvg = (svg: string, format: 'png' | 'jpg') =>
+    new Promise<Blob>((resolve, reject) => {
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      const img = new window.Image();
+      img.onload = () => {
+        const viewBox = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
+        const width = img.naturalWidth || viewBox?.[2] || 1024;
+        const height = img.naturalHeight || viewBox?.[3] || 1024;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d')!;
+        if (format === 'jpg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Conversion failed'))), format === 'jpg' ? 'image/jpeg' : 'image/png', 0.92);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Conversion failed'));
+      };
+      img.src = url;
+    });
 
   const downloadBlob = (blob: Blob, fileName: string) => {
     const link = document.createElement('a');
