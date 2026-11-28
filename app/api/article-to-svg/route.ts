@@ -4,6 +4,8 @@ import { OpenAI } from 'openai';
 const client = new OpenAI({
   apiKey: process.env.DEEPSEEK_API_KEY,
   baseURL: 'https://api.deepseek.com',
+  // Cloudflare Workers 上 SDK 默认的 Node 网络层连不出去，显式用平台原生 fetch
+  fetch: (url, init) => fetch(url, init),
 });
 
 const svgExamples = [
