@@ -94,33 +94,26 @@ const menuItems = [
 
 const sidebarAds = [
   {
-    title: 'Claude Code会员',
-    description: 'Claude编程助手，开发者必备AI编程工具（优惠码：huasheng）',
-    link: 'https://nf.video/hiWiH',
-    tag: '限时优惠',
-    socialProof: '开发者首选'
-  },
-  {
     title: 'ChatGPT会员合租',
-    description: '国内镜像直连，快速获取ChatGPT Plus会员（优惠码：huasheng）',
+    description: '共享账号29元／月起，不支持Codex、拍后不可退；想用自己的账号可选代充（优惠码：huasheng）',
     link: 'https://nf.video/hh9tsf/?gid=18',
-    tag: '29元/月',
-    socialProof: '已有10万+人购买'
+    tag: '29元起',
+    socialProof: '平台显示已售40万+'
   },
 
   {
     title: 'Midjourney会员购买',
-    description: '真实感拉满，AI绘图top1（优惠码：huasheng）',
+    description: '260元／月起；平台写明不保障快速时长、拍后不可退（优惠码：huasheng）',
     link: 'https://nf.video/7zwro3/?gid=26',
-    tag: '29元/月',
-    socialProof: '1000万+月付费用户'
+    tag: '260元起',
+    socialProof: '平台显示已售6万+'
   },
   {
-    title: 'Claude会员购买',
-    description: '无需翻墙，国内直连（优惠码：huasheng）',
-    link: 'https://nf.video/j02hw9/?gid=75',
-    tag: '写作能力超ChatGPT',
-    socialProof: '8元单日体验卡'
+    title: 'Gemini Pro 代充',
+    description: '49元／月起，平台写明仅保障有Pro会员、有封号概率（优惠码：huasheng）',
+    link: 'https://nf.video/os5Yis',
+    tag: '49元起',
+    socialProof: '平台显示已售1.6万+'
   }
 ];
 

@@ -14,8 +14,8 @@ const PROMO_ITEMS = [
   {
     id: 'yinhe',
     title: '银河录像局',
-    subtitle: 'AI工具合租93折',
-    link: 'https://nf.video/o9jj0s',
+    subtitle: 'ChatGPT、Gemini、流媒体会员',
+    link: 'https://nf.video/BIXfVT',
     color: '#F97316',
     badge: '热门',
     icon: <VideoLibraryIcon />,
@@ -23,19 +23,19 @@ const PROMO_ITEMS = [
   {
     id: 'huanqiu',
     title: '环球巴士',
-    subtitle: '网络加速服务',
+    subtitle: '流媒体与AI工具合租',
     link: 'https://universalbus.cn/?s=5HCba2gPfO',
     color: '#10B981',
     badge: null,
     icon: <PublicIcon />,
   },
   {
-    id: 'claude',
-    title: 'Claude Code会员',
-    subtitle: '开发者必备AI编程工具',
-    link: 'https://nf.video/hiWiH',
+    id: 'gemini',
+    title: 'Gemini Pro 代充',
+    subtitle: '49元／月起，平台写明有封号概率',
+    link: 'https://nf.video/os5Yis',
     color: '#6366F1',
-    badge: '推荐',
+    badge: null,
     icon: <RedeemIcon />,
   },
 ];
@@ -90,7 +90,7 @@ const MenuPanel = ({ isOpen, items, onItemClick, onClose }: {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'white' }}>
                 <RedeemIcon fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: 'white' }}>
-                  专属福利
+                  合作平台（推广）
                 </Typography>
               </Box>
               <IconButton
@@ -179,7 +179,7 @@ const MenuPanel = ({ isOpen, items, onItemClick, onClose }: {
               }}
             >
               <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                图像魔方用户专享优惠
+                推广链接：通过它下单，本站会拿到佣金
               </Typography>
             </Box>
           </Paper>
@@ -248,7 +248,7 @@ const MainButton = ({ isOpen, isHovered, onClick }: {
   isHovered: boolean;
   onClick: () => void;
 }) => (
-  <Tooltip title={isOpen ? '' : '专属福利'} placement="left">
+  <Tooltip title={isOpen ? '' : '合作平台（推广）'} placement="left">
     <IconButton
       onClick={onClick}
       sx={{
