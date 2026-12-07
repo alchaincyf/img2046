@@ -33,7 +33,7 @@ const PROMO_ITEMS = [
     id: 'gemini',
     title: 'Gemini Pro 代充',
     subtitle: '49元／月起，平台写明有封号概率',
-    link: 'https://nf.video/os5Yis',
+    link: 'https://nf.video/os5Yis/?gid=101',
     color: '#6366F1',
     badge: null,
     icon: <RedeemIcon />,

@@ -111,7 +111,7 @@ const sidebarAds = [
   {
     title: 'Gemini Pro 代充',
     description: '49元／月起，平台写明仅保障有Pro会员、有封号概率（优惠码：huasheng）',
-    link: 'https://nf.video/os5Yis',
+    link: 'https://nf.video/os5Yis/?gid=101',
     tag: '49元起',
     socialProof: '平台显示已售1.6万+'
   }
