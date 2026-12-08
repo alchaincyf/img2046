@@ -1,5 +1,6 @@
 'use client';
 
+import GlobalStyles from '@mui/material/GlobalStyles';
 import React, { useState, useEffect } from 'react';
 import { Box, IconButton, Typography, Button, Paper, Chip, useMediaQuery, useTheme, Tooltip } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
@@ -321,6 +322,9 @@ export default function FloatingAd() {
   if (!isVisible) return null;
 
   return (
+    <>
+    {/* 手机上给页面底部留出浮窗按钮的高度，免得盖住正文最后一行 */}
+    <GlobalStyles styles={{ '@media (max-width:599.95px)': { body: { paddingBottom: 88 } } }} />
     <Box
       sx={{
         position: 'fixed',
@@ -345,5 +349,6 @@ export default function FloatingAd() {
         onClick={handleToggle}
       />
     </Box>
+    </>
   );
 }
