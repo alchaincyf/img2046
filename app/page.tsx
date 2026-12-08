@@ -19,7 +19,7 @@ const tools: Tool[] = [
   { num: '02', name: '调整大小', en: 'Resize', href: '/resize', desc: '保持比例或自定义大小，适应小红书、X、B 站、公众号等各种平台规格。', category: 'Basic', catCN: '基础编辑' },
   { num: '03', name: '格式转换', en: 'Format Convert', href: '/format-convert', desc: 'JPG · PNG · WEBP · GIF 互转，无损压缩，批量处理。', category: 'Format', catCN: '格式转换', badges: ['POPULAR'] },
   { num: '04', name: 'SVG 编辑器', en: 'SVG Editor', href: '/svg-generator', desc: '在线创建和编辑 SVG 矢量图形，导出 React 组件。', category: 'Design', catCN: '创意设计' },
-  { num: '05', name: '极简 Logo', en: 'Logo Design', href: '/ai-logo-design', desc: 'AI 快速生成简洁现代 logo。下载 SVG / PNG 多格式。', category: 'AI', catCN: 'AI 工具' },
+  { num: '05', name: 'SVG 转 PPT', en: 'SVG to PPT', href: '/ppt-generator', desc: '上传 SVG 设置样式，生成可编辑的 PPT 后下载。', category: 'Design', catCN: '创意设计' },
   { num: '06', name: '圆角处理', en: 'Rounded Corners', href: '/rounded-corners', desc: '为图片添加圆角效果。自定义半径、裁剪、批量处理。', category: 'Basic', catCN: '基础编辑' },
   { num: '07', name: '自由画布', en: 'Free Canvas', href: '/free-canvas', desc: '无限创意画布，自由组合图层。从文字到图像，从草图到成品。', category: 'AI', catCN: 'AI 工具', badges: ['NEW', 'POPULAR'] },
   { num: '08', name: '文字卡片', en: 'Text Card', href: '/text-card-generator', desc: '把文字变成可分享的精美卡片。100+ 模板，一键导出。', category: 'Design', catCN: '创意设计' },
@@ -29,8 +29,8 @@ const filters = [
   { key: 'all', label: 'All', cnt: 8 },
   { key: 'Basic', label: 'Basic', cnt: 3 },
   { key: 'Format', label: 'Format', cnt: 1 },
-  { key: 'Design', label: 'Design', cnt: 2 },
-  { key: 'AI', label: 'AI', cnt: 2 },
+  { key: 'Design', label: 'Design', cnt: 3 },
+  { key: 'AI', label: 'AI', cnt: 1 },
 ];
 
 const stats = [

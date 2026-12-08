@@ -86,7 +86,6 @@ const menuItems = [
   { text: '图片格式转换', icon: <Image src="/images/format-convert.svg" alt="Format Convert" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/format-convert' },
   { text: 'SVG 编辑器', icon: <Image src="/images/svg-generator.svg" alt="SVG Generator" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/svg-generator' },
   { text: 'SVG to PPT', icon: <Image src="/images/svg-to-ppt.svg" alt="PPT Generator" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/ppt-generator' },
-  { text: '极简Logo设计', icon: <Image src="/images/ai-logo-design.svg" alt="AI Logo Design" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/ai-logo-design' },
   { text: 'Text Behind Object', icon: <Image src="/images/text-behind-object.svg" alt="Text Behind Object" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/text-behind-object' },
   { text: '圆角处理', icon: <Image src="/images/rounded-corners.svg" alt="Rounded Corners" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/rounded-corners' },
   { text: '自由画布', icon: <Image src="/images/free-canvas.svg" alt="Free Canvas" width={24} height={24} style={{ width: 24, height: 24 }} />, href: '/free-canvas' },

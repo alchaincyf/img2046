@@ -103,22 +103,6 @@ export const toolCatalog: ToolMeta[] = [
     usage: '上传图片，输入文字并调整遮挡层级，导出效果图。',
   },
   {
-    name: 'AI Logo 设计',
-    href: '/ai-logo-design',
-    icon: '/images/ai-logo-design.svg',
-    description: '输入品牌信息，快速生成简洁现代的 Logo。',
-    category: 'AI工具',
-    usage: '填写品牌名称与风格偏好，生成并挑选喜欢的 Logo。',
-  },
-  {
-    name: 'AI 文生图',
-    href: '/ai-image-generator',
-    icon: '/images/ai-image-generator.svg',
-    description: '输入提示词，生成高质量图像素材。',
-    category: 'AI工具',
-    usage: '输入提示词并选择风格，生成图片后下载。',
-  },
-  {
     name: '图片上传工具',
     href: '/upload',
     icon: '/images/image-tools-icon.svg',

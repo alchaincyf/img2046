@@ -34,8 +34,16 @@ function routeExists(path) {
   const top = path.split(/[/?#]/)[1]
   return existsSync(join(root, 'app', top))
 }
+// 2026-12-08 下线的 AI 页面（中间件 301）：Logo 改链到 SVG 编辑器（/svg-generator；/svg-editor 前端报错打不开）；文生图、拍照学单词没有对应工具，只留文字
+const MOVED = { '/ai-logo-design': '/svg-generator' }
+const OFFLINE = ['/ai-image-generator', '/photo-vocabulary']
 function fixLinks(md) {
-  return md.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (all, text, href) => (routeExists(href) ? all : text))
+  return md.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (all, text, href) => {
+    const top = '/' + href.split(/[/?#]/)[1]
+    if (MOVED[top]) return `[${text}](${MOVED[top]})`
+    if (OFFLINE.includes(top)) return text
+    return routeExists(href) ? all : text
+  })
 }
 
 const out = {}

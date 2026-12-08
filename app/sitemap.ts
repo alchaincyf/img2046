@@ -40,19 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    // AI功能
-    {
-      url: `${BASE_URL}/ai-image-generator`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/ai-logo-design`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
     // 编辑工具
     {
       url: `${BASE_URL}/free-canvas`,
@@ -93,12 +80,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/ppt-generator`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/photo-vocabulary`,
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.7,
