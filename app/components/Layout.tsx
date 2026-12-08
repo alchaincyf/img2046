@@ -21,13 +21,14 @@ import VignelliToolHero from './VignelliToolHero';
 
 // 工具页 hero 元数据（pathname → title/description）
 // 这是单一数据源，所有工具页 hero 都从这里取
+// title 会渲染成页面 H1：要写用户真实搜索的词（2026-12-08 按 Search Console 查询词改过，别改回「调整大小」这种短词）
 const TOOL_META: Record<string, { title: string; description: string }> = {
   '/compress': {
-    title: '图片压缩',
+    title: '在线图片压缩',
     description: '智能压缩 PNG · JPEG · WebP，自动检测透明背景，所有处理在本地浏览器完成。最多批量 20 张。',
   },
   '/resize': {
-    title: '调整大小',
+    title: '图片尺寸修改',
     description: '快速调整图片尺寸，保持比例或自定义大小，适应小红书、X、B 站、公众号等各种平台规格。',
   },
   '/format-convert': {
@@ -35,11 +36,11 @@ const TOOL_META: Record<string, { title: string; description: string }> = {
     description: 'JPG · PNG · WEBP · GIF 格式互转，无损压缩，支持批量处理。',
   },
   '/svg-generator': {
-    title: 'SVG 编辑器',
+    title: 'SVG 在线编辑器',
     description: '在线创建和编辑 SVG 矢量图形，输入代码实时预览，导出 SVG / PNG / JPG / GIF。',
   },
   '/ppt-generator': {
-    title: 'SVG to PPT',
+    title: 'SVG 转 PPT',
     description: '把 SVG 直接转为可编辑的 PPT 演示文稿。',
   },
   '/ai-logo-design': {
@@ -51,7 +52,7 @@ const TOOL_META: Record<string, { title: string; description: string }> = {
     description: '把文字放到主体背后，制造杂志封面、海报常见的层次感。AI 自动识别人物。',
   },
   '/rounded-corners': {
-    title: '圆角处理',
+    title: '图片圆角处理',
     description: '为图片添加圆角效果，自定义半径与裁剪，批量处理。',
   },
   '/free-canvas': {
@@ -59,7 +60,7 @@ const TOOL_META: Record<string, { title: string; description: string }> = {
     description: '无限创意画布，自由组合图层。从文字到图像，从草图到成品。',
   },
   '/text-card-generator': {
-    title: '文字卡片生成',
+    title: '文字卡片生成器',
     description: '把文字变成可分享的精美卡片，100+ 模板，一键导出。',
   },
   '/crop': {

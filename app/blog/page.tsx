@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Box, Typography, Grid, Card, CardContent, CardMedia, Chip, TextField, InputAdornment, Container } from '@mui/material'
+import { Box, Typography, Grid, Card, CardContent, Chip, TextField, InputAdornment, Container } from '@mui/material'
 import Link from 'next/link'
 import SearchIcon from '@mui/icons-material/Search'
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday'
@@ -80,13 +80,7 @@ export default function BlogPage() {
                   }
                 }}
               >
-                <CardMedia
-                  component="img"
-                  height="200"
-                  image={post.coverImage}
-                  alt={post.title}
-                  sx={{ objectFit: 'cover' }}
-                />
+                {/* 封面图文件不存在（public/images/blog 没有这个目录），先不渲染，避免整排破图 */}
                 <CardContent sx={{ flexGrow: 1 }}>
                   <Box sx={{ display: 'flex', gap: 1, mb: 2, flexWrap: 'wrap' }}>
                     <Chip label={post.category} size="small" color="primary" />

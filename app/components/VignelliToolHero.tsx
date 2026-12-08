@@ -13,8 +13,8 @@ const VignelliToolHero: React.FC<VignelliToolHeroProps> = ({ title, description,
   return (
     <Box
       sx={{
-        pb: { xs: 3, md: 4 },
-        mb: { xs: 3, md: 4 },
+        pb: { xs: 2, md: 4 },
+        mb: { xs: 2, md: 4 },
         borderBottom: '1px solid rgba(10,10,10,0.15)',
       }}
     >
@@ -23,7 +23,7 @@ const VignelliToolHero: React.FC<VignelliToolHeroProps> = ({ title, description,
           display: 'flex',
           alignItems: 'center',
           gap: 1.5,
-          mb: { xs: 2, md: 2.5 },
+          mb: { xs: 1, md: 2.5 },
           flexWrap: 'wrap',
         }}
       >
@@ -57,7 +57,8 @@ const VignelliToolHero: React.FC<VignelliToolHeroProps> = ({ title, description,
         component="h1"
         sx={{
           fontWeight: 800,
-          fontSize: { xs: 36, sm: 48, md: 64 },
+          // 手机上标题小一点，工具本身尽量留在第一屏
+          fontSize: { xs: 26, sm: 40, md: 56 },
           lineHeight: 1.05,
           letterSpacing: '-0.015em',
           color: '#0A0A0A',
@@ -66,13 +67,14 @@ const VignelliToolHero: React.FC<VignelliToolHeroProps> = ({ title, description,
         }}
       >
         {title}
-        <Box component="span" sx={{ color: '#DC2F1A' }}>.</Box>
+        {/* 用普通 span：Box 的 sx 会把一段 <style> 塞进 H1 里，搜索引擎抓到的标题文字带着 CSS */}
+        <span style={{ color: '#DC2F1A' }}>.</span>
       </Typography>
       {description && (
         <Typography
           sx={{
-            mt: { xs: 1.5, md: 2 },
-            fontSize: { xs: 14, md: 17 },
+            mt: { xs: 1, md: 2 },
+            fontSize: { xs: 13, md: 17 },
             lineHeight: 1.65,
             fontStyle: 'italic',
             color: 'rgba(10,10,10,0.65)',
